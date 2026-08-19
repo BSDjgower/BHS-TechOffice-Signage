@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Slides Signage</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #000;
+    }
+    iframe {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <iframe
+    id="slides"
+    allowfullscreen
+    src="https://docs.google.com/presentation/d/1yq6vCV8XtthdqdV0tLHmCJ9n-Q2Yc2ELaxeESVx7kJ8/embed?start=true&loop=true&delayms=10000">
+  </iframe>
+
+  <script>
+    const presentationId = "1yq6vCV8XtthdqdV0tLHmCJ9n-Q2Yc2ELaxeESVx7kJ8";
+    const refreshEveryMs = 5 * 60 * 1000;
+
+    function refreshSlides() {
+      const frame = document.getElementById("slides");
+      frame.src =
+        "https://docs.google.com/presentation/d/" +
+        presentationId +
+        "/embed?start=true&loop=true&delayms=10000&refresh=" +
+        Date.now();
+    }
+
+    setInterval(refreshSlides, refreshEveryMs);
+  </script>
+</body>
+</html>
